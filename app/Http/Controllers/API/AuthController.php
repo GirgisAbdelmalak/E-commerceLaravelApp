@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -25,6 +26,25 @@ class AuthController extends Controller
             'user'=>$user,
             'token'=>$token
         ],201);
+
+    }
+
+    public function login(LoginRequest $request){
+        $user = User::where('email', $request->email)->first();
+
+        if(! $user || ! Hash::check($request->password, $user->password)){
+            return response()->json([
+                'message'=>'invalid credentials',
+            ],401);
+        }
+        
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message'=>'login successful',
+            'user'=>$user,
+            'token'=>$token
+        ]);
 
     }
 }
