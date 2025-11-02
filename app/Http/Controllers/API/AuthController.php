@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\LoginRequest;
+use App\Http\Resources\UserResource;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -23,8 +24,10 @@ class AuthController extends Controller
 
         return response()->json([
             'message'=>'User registered successfully',
-            'user'=>$user,
-            'token'=>$token
+            'data'=>[
+                'user'=>new UserResource($user),
+                'token'=>$token
+            ]
         ],201);
 
     }
@@ -42,8 +45,10 @@ class AuthController extends Controller
 
         return response()->json([
             'message'=>'login successful',
-            'user'=>$user,
-            'token'=>$token
+            'data'=>[
+                'user'=> new UserResource($user),
+                'token'=>$token
+            ]
         ]);
 
     }
