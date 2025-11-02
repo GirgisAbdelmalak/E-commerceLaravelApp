@@ -18,13 +18,13 @@ class AuthController extends Controller
             'role'=>'user'
         ]);
 
-        $token = $user->createToken('authToken')->plainTextToken;
+        $token = $user->createToken('auth_Token')->plainTextToken;
 
         return response()->json([
             'message'=>'User registered successfully',
             'user'=>$user,
             'token'=>$token
-        ]);
+        ],201);
 
     }
 }
