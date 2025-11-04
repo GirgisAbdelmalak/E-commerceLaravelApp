@@ -8,6 +8,11 @@ class ProductImage extends Model
 {
     //
 
+    protected $fillable = [
+        'image',
+        'is_primary'
+    ];
+
     public function product(){
         return $this->belongsTo(Product::class);
     }

@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class ProductVariant extends Model
 {
     //
+
+    protected $fillable = [
+        'color_id',
+        'size_id',
+        'stock_quantity',
+        'unit_price'
+    ];
+
     public function product(){
         return $this->belongsTo(Product::class);
     }
