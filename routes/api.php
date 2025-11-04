@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\ProductController;
 use App\Http\Controllers\API\CategoryController;
+use App\Http\Controllers\API\ColorController;
 
 
 Route::get('/user', function (Request $request) {
@@ -17,6 +18,7 @@ Route::middleware('auth:sanctum')->group(function(){
 
     // categories
     Route::apiResource('categories', CategoryController::class)->except(['index', 'show']);
+    Route::apiResource('colors', ColorController::class);
 });
 
 Route::post('/register', [AuthController::class, 'register']);
