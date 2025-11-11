@@ -6,6 +6,10 @@ use App\Models\Product;
 use App\Policies\ProductPolicy;
 use App\Models\Category;
 use App\Policies\CategoryPolicy;
+use App\Models\Size;
+use App\Policies\SizePolicy;
+use App\Models\Color;
+use App\Policies\ColorPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -19,6 +23,7 @@ class AuthServiceProvider extends ServiceProvider
         Product::class => ProductPolicy::class,
         Category::class => CategoryPolicy::class,
         Color::class => ColorPolicy::class,
+        Size::class =>SizePolicy::class,
     ];
 
     /**
