@@ -7,6 +7,7 @@ use App\Http\Controllers\API\ProductController;
 use App\Http\Controllers\API\CategoryController;
 use App\Http\Controllers\API\ColorController;
 use App\Http\Controllers\API\SizeController;
+use App\Http\Controllers\API\ReviewController;
 
 
 Route::get('/user', function (Request $request) {
@@ -17,6 +18,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('/logout',[AuthController::class,'logout']);
     Route::apiResource('/products', ProductController::class)->except('show', 'index');
     Route::apiResource('categories', CategoryController::class)->except(['index', 'show']);
+    Route::apiResource('reviews', ReviewController::class)->except(['show']);
     Route::apiResource('colors', ColorController::class);
     Route::apiResource('sizes', SizeController::class);
 });
@@ -27,3 +29,5 @@ Route::post('/login', [AuthController::class, 'login']);
 
 
 Route::apiResource('categories', CategoryController::class)->only(['index','show']);
+Route::apiResource('reviews', ReviewController::class)->only(['show']);
+Route::get('products/{product}/reviews', [ReviewController::class, 'index']);
