@@ -7,8 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 class CartItem extends Model
 {
     //
+    protected $fillable = [
+        'product_id',
+        'product_variant_id',
+        'quantity'
+    ];
     public function product(){
         return $this->belongsTo(Product::class);
+    }
+    public function productVariant(){
+        return $this->belongsTo(ProductVariant::class);
     }
 
     public function cart(){

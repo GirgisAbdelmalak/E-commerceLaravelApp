@@ -8,6 +8,7 @@ use App\Http\Controllers\API\CategoryController;
 use App\Http\Controllers\API\ColorController;
 use App\Http\Controllers\API\SizeController;
 use App\Http\Controllers\API\ReviewController;
+use App\Http\Controllers\API\CartController;
 
 
 Route::get('/user', function (Request $request) {
@@ -21,6 +22,15 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::apiResource('reviews', ReviewController::class)->except(['show']);
     Route::apiResource('colors', ColorController::class);
     Route::apiResource('sizes', SizeController::class);
+    Route::get('cart', [CartController::class, 'index']);
+
+    // cart
+    Route::get('/cart', [CartController::class, 'index']);           
+    Route::get('/cart/{id}', [CartController::class, 'show']);       
+    Route::delete('/cart/clear', [CartController::class, 'destroyAll']); 
+    Route::post('/cart/items', [CartController::class, 'store']);       
+    Route::put('/cart/items/{id}', [CartController::class, 'update']);  
+    Route::delete('/cart/items/{id}', [CartController::class, 'destroy']); 
 });
 
 Route::apiResource('/products', ProductController::class)->only('show', 'index');

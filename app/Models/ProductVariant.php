@@ -26,4 +26,9 @@ class ProductVariant extends Model
     public function color(){
         return $this->belongsTo(Color::class);
     }
+    
+    public function cartItems(){
+        return $this->hasMany(CartItem::class);
+    }
+
 }

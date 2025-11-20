@@ -12,6 +12,8 @@ use App\Models\Color;
 use App\Policies\ColorPolicy;
 use App\Models\Review;
 use App\Policies\ReviewPolicy;
+use App\Models\Cart;
+use App\Policies\CartPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -27,6 +29,7 @@ class AuthServiceProvider extends ServiceProvider
         Color::class => ColorPolicy::class,
         Size::class =>SizePolicy::class,
         Review::class =>ReviewPolicy::class,
+        Cart::class =>CartPolicy::class,
     ];
 
     /**
